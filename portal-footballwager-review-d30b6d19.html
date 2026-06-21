@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>简明投注指南 · 足球投注</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f1f3f5;
+      color: #2c3e4f;
+      line-height: 1.6;
+      padding: 1.5rem 1rem;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 顶部导航 */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      background: #ffffff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e6eaef;
+      margin-bottom: 2.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+      color: #1a2a3a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3d5568;
+      font-size: 0.95rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1a2a3a;
+      border-bottom-color: #7f8fa6;
+    }
+
+    .nav-links .nav-cta {
+      background: #e9edf2;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      border-bottom: none;
+      font-weight: 500;
+      color: #1a2a3a;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: #dde3ea;
+    }
+
+    /* hero 简明区 */
+    .hero {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+      color: #1d2b39;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 680px;
+      color: #3f5568;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      margin-top: 0.4rem;
+      background: #eef2f7;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #2f4357;
+      border: 1px solid #dce3ec;
+    }
+
+    /* 卡片通用 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.4rem 1.6rem;
+      border: 1px solid #e0e6ee;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 550;
+      margin-bottom: 0.75rem;
+      color: #1f3042;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #3f5568;
+    }
+
+    .card .badge-note {
+      display: inline-block;
+      background: #f0f4fa;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      color: #2b4055;
+      border: 1px solid #d9e1ec;
+    }
+
+    /* 介绍 & 提醒段落 */
+    .info-block {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e0e6ee;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.02);
+    }
+
+    .info-block h2 {
+      font-weight: 530;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #1f2f40;
+    }
+
+    .info-block p {
+      margin-bottom: 1rem;
+      color: #3b5266;
+    }
+
+    .info-block a {
+      color: #1f4a6f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #bcc9d9;
+      font-weight: 500;
+    }
+
+    .info-block a:hover {
+      color: #0a2b44;
+      text-decoration-color: #7e96b0;
+    }
+
+    .faq-mini {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .faq-mini li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #e7ecf2;
+    }
+
+    .faq-mini li:last-child {
+      border-bottom: none;
+    }
+
+    .faq-mini strong {
+      display: block;
+      font-weight: 550;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+      color: #1f3042;
+    }
+
+    .faq-mini span {
+      color: #3f5568;
+      font-size: 0.95rem;
+    }
+
+    .reminder-box {
+      background: #f6f9fe;
+      border-left: 5px solid #8196b0;
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .reminder-box p {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      font-size: 0.85rem;
+      color: #657b8f;
+      border-top: 1px solid #dce2eb;
+      margin-top: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      .hero {
+        padding: 1.8rem 1.2rem;
+      }
+      .card-grid {
+        gap: 1.2rem;
+      }
+      .info-block {
+        padding: 1.4rem 1.2rem;
+      }
+      .nav {
+        padding: 0.7rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links {
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- 轻量导航 -->
+    <nav class="nav">
+      <span class="nav-brand">⚽ 指南·简明</span>
+      <div class="nav-links">
+        <a href="#intro">概览</a>
+        <a href="#scenarios">常见场景</a>
+        <a href="#faq">说明</a>
+        <a href="https://portal-footballwager.com" class="nav-cta">足球投注</a>
+      </div>
+    </nav>
+
+    <!-- hero -->
+    <header class="hero">
+      <h1>足球投注前的简明指引</h1>
+      <p>
+        不论你是刚开始了解还是已有经验，提前熟悉平台结构、规则边界与访问细节，都能让整个过程更清晰。下面从三个经常遇到的场景展开，帮助你更快上手。
+      </p>
+      <span class="tagline">⚡ 知识型 · 理性参与</span>
+    </header>
+
+    <!-- 三个场景模块 -->
+    <section id="scenarios">
+      <div class="card-grid">
+        <div class="card">
+          <h3>📋 场景一 · 信息查阅</h3>
+          <p>在正式参与之前，很多人会先浏览赛事选项、赔率浮动以及结算方式。了解基本的展示逻辑，能避免后续的误读。许多平台会提供实时数据，你可以先观察几轮再决定。</p>
+          <span class="badge-note">建议：熟悉界面模块</span>
+        </div>
+        <div class="card">
+          <h3>🛡️ 场景二 · 账户与安全</h3>
+          <p>注册后建议开启双重验证，并定期检查登录设备。当你在不同网络环境下访问时，注意确认链接是否为官方地址。保持账户信息独立，不与他人共享密码。</p>
+          <span class="badge-note">提醒：保护凭证</span>
+        </div>
+        <div class="card">
+          <h3>⏳ 场景三 · 资金管理</h3>
+          <p>存入资金前先查看最低/最高限额、到账时间以及提现规则。很多用户会设定单日预算，避免情绪化投注。部分平台支持设置冷静期，可以善用这类工具。</p>
+          <span class="badge-note">原则：量力而行</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心介绍 + 访问提醒 (包含链接) -->
+    <section id="intro" class="info-block">
+      <h2>关于这个领域</h2>
+      <p>
+        <a href="https://portal-footballwager.com">足球投注</a> 本身是一个规则明确的互动行为，核心在于对赛事走向的判断。不同平台在界面、赔率类型以及玩法定义上存在差异，因此找到一个结构清晰、信息透明的环境会节省很多精力。portal-footballwager.com 属于其中一类信息聚合入口，你可以通过该地址了解基础设定与可用选项。
+      </p>
+      <p>
+        阅读平台提供的帮助文档和条款，是避免误解的最直接方法。例如让球数、大小球、波胆等术语的定义，在不同平台上可能略有不同，提前确认能减少后续的困惑。
+      </p>
+      <div class="reminder-box">
+        <p><strong>📌 访问提醒</strong></p>
+        <p>建议通过浏览器书签保存常用地址，避免从来源不明的链接跳转。如果遇到页面加载异常，先检查网络环境，再确认是否使用了最新版本的浏览器。</p>
+      </div>
+    </section>
+
+    <!-- 常见说明 / FAQ 摘要 -->
+    <section id="faq" class="info-block">
+      <h2>常见说明摘要</h2>
+      <ul class="faq-mini">
+        <li>
+          <strong>⚽ 如何快速找到赛事？</strong>
+          <span>大多数平台会按联赛、开赛时间排序。使用筛选器可以只看特定联赛或盘口类型。</span>
+        </li>
+        <li>
+          <strong>📊 赔率变动意味着什么？</strong>
+          <span>赔率受市场资金、球队新闻等因素影响，持续观察变化能帮你感知热度，但不代表必然结果。</span>
+        </li>
+        <li>
+          <strong>🔐 账户长时间未登录会怎样？</strong>
+          <span>许多平台会在一段时间后标记为不活跃账户，部分可能要求重新验证身份。定期登录一次即可保持活跃。</span>
+        </li>
+        <li>
+          <strong>🧾 需要保留哪些记录？</strong>
+          <span>建议自己记录每笔投注的赛事、金额和结果，既便于复盘，也有助于核对平台账单。</span>
+        </li>
+      </ul>
+      <p style="margin-top: 1.4rem; font-size: 0.95rem;">
+        如果想查看更完整的规则与功能，可以直接访问 
+        <a href="https://portal-footballwager.com">足球投注</a> 
+        页面，那里提供了更详细的操作说明和界面预览。
+      </p>
+    </section>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+      本页面仅提供知识性介绍，不构成任何建议。请根据所在地法律合规参与。
+    </div>
+
+  </div>
+</body>
+</html>
